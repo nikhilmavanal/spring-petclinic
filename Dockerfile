@@ -1,4 +1,4 @@
-FROM --platform linux/arm64 maven:3.9-eclipse-temurin-17 AS build
+FROM --platform=linux/arm64 maven:3.9-eclipse-temurin-17 AS build
 
 WORKDIR /workspace
 
