@@ -31,7 +31,7 @@ spec:
     spec:
       containers:
         - name: petclinic
-          image: nikhilmavanal/petclinic:1.0.1
+          image: nikhilmavanal/petclinic:1.0.2
           ports:
             - containerPort: 8080
           resources:
