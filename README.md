@@ -42,7 +42,15 @@ See below for more details.
 
 ## Building a Container
 
-There is no `Dockerfile` in this project. You can build a container image (if you have a docker daemon) using the Spring Boot build plugin:
+You can build a container image with the included multi-stage `Dockerfile`:
+
+```bash
+docker build -t spring-petclinic:local .
+```
+
+The Docker build packages the application but skips running tests; run the tests separately with `./mvnw test` (the database integration tests require Docker). The runtime image uses Java 17 and runs as a non-root user.
+
+Alternatively, if you have a Docker daemon, Spring Boot's build plugin can create an image using Cloud Native Buildpacks without using the `Dockerfile`:
 
 ```bash
 ./mvnw spring-boot:build-image
@@ -51,9 +59,10 @@ There is no `Dockerfile` in this project. You can build a container image (if yo
 ## Running the Container Image
 
 ```bash
-docker images | grep petclinic
-docker run -p 8080:8080 docker.io/library/spring-petclinic:latest
+docker run --rm -p 8080:8080 spring-petclinic:local
 ```
+
+Then visit <http://localhost:8080/>.
 
 ## In case you find a bug/suggested improvement for Spring Petclinic
 
